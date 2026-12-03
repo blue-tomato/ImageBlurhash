@@ -157,7 +157,6 @@ final class ImageBlurhash extends WireData implements Module
         $scaled = imagescale($im, (int) $width, -1);
         ob_start();
         imagepng($scaled);
-        imagedestroy($scaled);
         $dataUri = 'data:image/png;base64,' . base64_encode((string) ob_get_clean());
 
         // === Ergebnis im Cache speichern (24 Stunden = 86400 Sekunden) ===
@@ -221,7 +220,6 @@ final class ImageBlurhash extends WireData implements Module
                 $pixels[$y][] = [$c['red'], $c['green'], $c['blue']];
             }
         }
-        imagedestroy($img);
 
         try {
             return Blurhash::encode($pixels, $compX, $compY);
